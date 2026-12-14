@@ -79,15 +79,10 @@ npm test            # node --test: dominio y cola offline
 
 ## Builds móviles
 
-Las funciones de brillo, cámara, almacenamiento seguro y archivos offline funcionan en Expo Go para
-desarrollo. Para distribuir:
-
-```powershell
-npx eas-cli@latest build --profile production --platform android
-npx eas-cli@latest build --profile production --platform ios
-```
-
-Cambia `ios.bundleIdentifier` y `android.package` en `apps/mobile/app.json` antes de publicar.
+No se distribuyen apps nativas: se usa la web instalada (ver "Despliegue web"). El código sigue
+siendo una app Expo, así que para desarrollar en un móvil basta con Expo Go (`npx expo start`).
+Si algún día hiciera falta un APK/IPA, habría que volver a configurar una compilación nativa
+(por ejemplo EAS Build o `npx expo run:android`), que hoy no forma parte del proyecto.
 
 ## Despliegue web (forma de uso principal)
 

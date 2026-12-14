@@ -55,11 +55,7 @@
         "asyncRoutes": {
           "web": true
         }
-      },
-      "eas": {
-        "projectId": "e90a2602-0d2d-45d2-80b6-624d86c39dc6"
       }
-    },
-    "owner": "alvarosr-dev"
+    }
   }
 }
