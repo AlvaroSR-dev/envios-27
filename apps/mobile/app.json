@@ -30,6 +30,8 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
+      "lang": "es",
+      "themeColor": "#0B6E6E",
       "output": "single"
     },
     "plugins": [
@@ -45,7 +47,8 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": false
+      "typedRoutes": false,
+      "baseUrl": "/envios-27"
     },
     "extra": {
       "router": {

@@ -1,11 +1,15 @@
 // OCR en el navegador con tesseract.js (WebAssembly). La imagen se procesa en
-// local; solo se descarga una vez el modelo de español desde la CDN de tesseract.
+// local; el worker, el núcleo y el modelo de español los sirve la propia web
+// desde /ocr (ver scripts/copy-ocr-assets.mjs), sin CDN externa.
 import type { Worker } from 'tesseract.js';
 
 let workerPromise: Promise<Worker> | null = null;
 
 function getWorker() {
-  workerPromise ??= import('tesseract.js').then(({ createWorker }) => createWorker('spa'));
+  const base = `${window.location.origin}${process.env.EXPO_BASE_URL ?? ''}/ocr`;
+  workerPromise ??= import('tesseract.js').then(({ createWorker }) =>
+    createWorker('spa', undefined, { workerPath: `${base}/worker.min.js`, corePath: base, langPath: base }),
+  );
   return workerPromise;
 }
 

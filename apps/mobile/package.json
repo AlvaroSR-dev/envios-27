@@ -33,6 +33,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tesseract.js-data/spa": "^1.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
@@ -43,7 +44,8 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
+    "web": "node scripts/copy-ocr-assets.mjs && expo start --web",
+    "export:web": "node scripts/copy-ocr-assets.mjs && expo export -p web && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "lint": "expo lint"

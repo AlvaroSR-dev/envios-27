@@ -89,14 +89,22 @@ npx eas-cli@latest build --profile production --platform ios
 
 Cambia `ios.bundleIdentifier` y `android.package` en `apps/mobile/app.json` antes de publicar.
 
-## Despliegue web
+## Despliegue web (forma de uso principal)
 
-```powershell
-cd apps/mobile
-npx expo export --platform web   # genera dist/ estático
-```
+La app se usa como web instalada en la pantalla de inicio (iPhone: Safari → Compartir → "Añadir a
+pantalla de inicio"; Android: Chrome → menú → "Instalar app"/"Añadir a pantalla de inicio").
 
-Sirve `dist/` desde cualquier hosting estático con HTTPS. En web no hay copia offline de etiquetas.
+- Se publica sola en **GitHub Pages** con `.github/workflows/web.yml` en cada push a `main`
+  (typecheck + tests + `npm run export:web`). URL: `https://alvarosr-dev.github.io/envios-27/`.
+- La URL y la clave pública de Supabase son variables del repositorio
+  (`EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`), no secretos.
+- La web vive bajo `/envios-27` (`experiments.baseUrl` en `app.json`); `404.html` es una copia de
+  `index.html` para que funcionen las rutas internas al recargar.
+- El OCR (tesseract.js) se sirve desde la propia web (`public/ocr`, copiado de `node_modules` por
+  `scripts/copy-ocr-assets.mjs`): ninguna CDN externa. Solo se descarga al leer la primera captura.
+- En web no hay copia offline de etiquetas: necesita conexión.
+
+Para probar la build localmente: `npm run export:web` y servir `dist/` bajo `/envios-27/`.
 
 ## Estado y limitaciones conocidas (MVP)
 

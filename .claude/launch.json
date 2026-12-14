@@ -12,6 +12,12 @@
       "runtimeExecutable": "cmd",
       "runtimeArgs": ["/c", "cd /d apps\\mobile && set EXPO_NO_DOTENV=1&& npx expo start --web --port 8082"],
       "port": 8082
+    },
+    {
+      "name": "web-dist",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d apps\\mobile && npx expo serve --port 8083"],
+      "port": 8083
     }
   ]
 }

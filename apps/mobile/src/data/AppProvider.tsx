@@ -25,6 +25,10 @@ const queryClient = new QueryClient({
   },
 });
 
+// Solo se usa isConnected: sin sondeo de alcanzabilidad (en web pedía "/" del dominio,
+// que en GitHub Pages da 404).
+NetInfo.configure({ reachabilityShouldRun: () => false });
+
 // Revalidar al volver al primer plano y al recuperar red
 onlineManager.setEventListener((setOnline) => NetInfo.addEventListener((s) => setOnline(s.isConnected !== false)));
 if (Platform.OS !== 'web') {

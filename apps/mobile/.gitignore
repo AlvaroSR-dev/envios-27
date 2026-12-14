@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Copiados en la build desde node_modules (scripts/copy-ocr-assets.mjs)
+public/ocr/
