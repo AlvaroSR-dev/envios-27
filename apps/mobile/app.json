@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Envíos 27",
+    "slug": "envios-27",
+    "scheme": "envios27",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alvarosrdev.envios27",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Para fotografiar productos y etiquetas de envío.",
+        "NSPhotoLibraryUsageDescription": "Para importar capturas de etiquetas y fotos de productos."
+      }
+    },
+    "android": {
+      "package": "com.alvarosrdev.envios27",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B6E6E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Para importar capturas de etiquetas y fotos de productos.",
+          "cameraPermission": "Para fotografiar productos y etiquetas de envío."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

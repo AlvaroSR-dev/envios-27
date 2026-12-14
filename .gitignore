@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+.env
+.env*.local
+supabase/.temp/
+supabase/.branches/
+# Capturas reales de ejemplo: contienen códigos y posibles datos personales
+*.jpeg
+*.jpg
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+# Artefactos de compilación
+*.apk
+*.aab
+*.ipa
